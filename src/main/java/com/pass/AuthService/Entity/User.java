@@ -18,13 +18,13 @@ public class User {
 	
    @Id
    @GeneratedValue //just generate value because it's default value is auto
-   private Integer Id;
-   private String Firstname;
-   private String Middlename;
-   private String Lastname;
+   private Integer id;
+   private String firstName;
+   private String middleName;
+   private String lastName;
    private String email;
-   private String Password;
-   private boolean emailverification;
-   private String VerificationToken;
+   private String password;
+   private boolean emailVerification;
+   private String verificationToken;
    
 }

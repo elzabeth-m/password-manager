@@ -16,14 +16,14 @@ import lombok.RequiredArgsConstructor;
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
-public class Securityconfig {
+public class SecurityConfig {
 	@Bean  //why bean? -  produces a bean to be managed by the Spring container. //to register an instance of PE implementation (BcryptpasswordEncoder) as spring-managed bean withinthe application context.//- to recognize it as component that can be injected into other part /for example in our case we use in userservice  - to initialized,managed by spring and available in all application referer 
 	public PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder() ;
 	}
 
 	@Bean
-	public SecurityFilterChain securityfilterChain(HttpSecurity http) throws Exception {
+	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		
 		http
 		.csrf()

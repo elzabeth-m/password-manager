@@ -24,9 +24,9 @@ public class JwtService {
 
 	@Autowired
 	private UserRepo userRepo;
-	private String SECRET = "ZjhkZjUxN2Q2MDE2N2NhODRlNDQ0Nzg0MzliZDcxY2Q4N2FmM2E5ZGE5MGUxNjA1";
+	private String secret = "ZjhkZjUxN2Q2MDE2N2NhODRlNDQ0Nzg0MzliZDcxY2Q4N2FmM2E5ZGE5MGUxNjA1";
 
-	public String generatetoken(String useremail) {
+	public String generateToken(String useremail) {
 		Map<String,Object> claims = new HashMap<>();
 		return createToken(claims,useremail);
 		
@@ -44,7 +44,7 @@ public class JwtService {
 	}
 
 	private Key getSignKey() {
-		byte[] keyBytes = io.jsonwebtoken.io.Decoders.BASE64.decode(SECRET);
+		byte[] keyBytes = io.jsonwebtoken.io.Decoders.BASE64.decode(secret);
 		return Keys.hmacShaKeyFor(keyBytes);
 	}
 
@@ -58,7 +58,7 @@ public class JwtService {
         if(userOptional.isPresent() && expired == false) {
         	System.out.println("hey to change to true");
         	
-        	user.setEmailverification(true);
+        	user.setEmailVerification(true);
         	userRepo.save(user);
         	
         }
